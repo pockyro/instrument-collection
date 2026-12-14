@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>악기 모음집</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nanum+Square+Neo:wght@400;700;800&display=swap');
+:root{--bg:#171513;--panel:#24211e;--panel2:#302a25;--line:#49413a;--text:#f3eee8;--muted:#b5a99d;--accent:#a77a55;--accent2:#d0a47e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:"Nanum Square Neo","Noto Sans KR",sans-serif}
+header{padding:26px max(22px,calc((100vw - 1160px)/2));background:#201c19;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{font-size:25px;font-weight:800;letter-spacing:-1px}.sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+main{max-width:1160px;margin:24px auto;padding:0 18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+button,.btn,select,input{font:inherit}button,.btn{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 14px;cursor:pointer}
+button:hover,.btn:hover{border-color:var(--accent2)}button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+button.active{background:var(--accent);border-color:var(--accent)}button:disabled{opacity:.5;cursor:not-allowed}
+.tabpage{display:none}.tabpage.active{display:block}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 14px}h3{font-size:14px;margin:0 0 10px;color:var(--accent2)}
+.muted{color:var(--muted);font-size:12px;line-height:1.65}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{max-width:100%}
+input[type=text],input[type=number],select{background:#171513;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px}
+input[type=file]{font-size:12px;max-width:100%}label{font-size:12px;color:var(--muted)}
+#preview{max-width:100%;max-height:350px;display:block;margin-top:12px;border-radius:9px}
+#staffWrap{overflow-x:auto;background:#f6f3ee;border-radius:10px;padding:12px;color:#211d19}
+#staff{display:block;min-width:660px;width:100%;height:190px}
+.noteGroup{cursor:pointer}.noteGroup.selected ellipse{fill:#bd7441}
+.noteList{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}.noteChip{font-size:12px;padding:7px 9px}
+input,select{accent-color:var(--accent)}
+.instrumentTabs{display:flex;gap:7px;flex-wrap:wrap}.instrumentView{min-height:150px;display:flex;align-items:end;justify-content:center;gap:4px;overflow-x:auto;padding:16px 3px}
+.tine{min-width:35px;border:1px solid #8e8981;border-radius:7px 7px 2px 2px;background:linear-gradient(90deg,#9b9b99,#f0efeb,#aaa);color:#282522;display:flex;align-items:end;justify-content:center;padding:7px 2px;font-size:11px}
+.piano{display:flex;align-items:flex-start;justify-content:center;min-width:460px;height:120px;padding:0 5px}
+.whitekey{height:112px;width:43px;background:#f5f1e9;color:#222;border:1px solid #aaa;border-radius:0 0 6px 6px;display:flex;align-items:end;justify-content:center;padding-bottom:7px;font-size:11px}
+.blackkey{height:69px;width:27px;background:#24211e;color:white;margin:0 -14px;z-index:2;border:1px solid #111;border-radius:0 0 5px 5px;font-size:9px}
+.recorderBody{background:linear-gradient(90deg,#b99b72,#ead6b4,#b99b72);border-radius:24px;padding:18px 12px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.hole{width:25px;height:25px;border-radius:50%;background:#282522;border:3px solid #8b7558;cursor:pointer}.hole.open{background:#f0e5d2}
+.instrumentView button:focus-visible,button:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.notice{padding:11px 13px;background:#35291f;border:1px solid #6b4b31;border-radius:10px;color:#e8c8aa;font-size:12px;line-height:1.6}
+.savedItem{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:11px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:20px}.brand{font-size:22px}main{margin:16px auto}.card{padding:14px}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">악기 모음집</div><div class="sub">SCORE · CREATE · PLAY</div></div><div class="muted">BROWN / BLACK EDITION</div></header>
+<main>
+<nav class="tabs">
+<button class="active" data-tab="editor">악보 제작</button><button data-tab="player">악기 연주</button><button data-tab="library">내 악보</button>
+</nav>
+<section id="editor" class="tabpage active">
+<div class="grid">
+<div>
+<div class="card">
+<h2>01. 악보 이미지 업로드</h2>
+<p class="muted">악보 사진을 올리면 원본을 확인할 수 있어요. 현재 배포용 버전에는 AI 악보 인식 API가 연결되어 있지 않아 음표 자동 추출은 아직 지원하지 않습니다.</p>
+<input id="imageFile" type="file" accept="image/png,image/jpeg,image/webp">
+<img id="preview" hidden alt="업로드한 악보 미리보기">
+<div id="imageName" class="muted"></div>
+<div class="notice" style="margin-top:12px">자동 인식을 완성하려면 별도의 악보 인식 AI 서버와 API 키 연결이 필요합니다. 이미지 업로드 자체와 악보 편집은 사용할 수 있습니다.</div>
+</div>
+<div class="card">
+<h2>02. 디지털 악보</h2>
+<div id="staffWrap"><svg id="staff" viewBox="0 0 800 190" role="img" aria-label="편집 가능한 오선지"></svg></div>
+<div class="noteList" id="noteChips"></div>
+<p class="muted">오선지의 위치를 누르면 선택한 음높이의 음표가 추가됩니다. 아래 목록의 음표를 누르면 선택되고, 삭제 버튼으로 지울 수 있어요.</p>
+<div class="row" style="margin-top:12px">
+<label>음높이 <select id="pitch"><option>C4</option><option>D4</option><option>E4</option><option>F4</option><option>G4</option><option>A4</option><option>B4</option><option>C5</option><option>D5</option><option>E5</option></select></label>
+<label>음표 길이 <select id="duration"><option value="1">4분음표</option><option value="2">2분음표</option><option value=".5">8분음표</option></select></label>
+<button class="primary" id="addNote">음표 추가</button><button id="deleteNote">선택 삭제</button><button id="clearNotes">전체 지우기</button>
+</div>
+</div>
+</div>
+<div>
+<div class="card">
+<h2>03. 악보 정보</h2>
+<input id="scoreTitle" type="text" placeholder="악보 제목" value="작은 별" style="width:100%;margin-bottom:10px">
+<div class="row"><button class="primary" id="saveScore">내 악보에 저장</button><button id="downloadJson">JSON 내보내기</button><label class="btn">JSON 불러오기 <input id="importJson" type="file" accept=".json,application/json" hidden></label></div>
+<p class="muted">저장한 악보는 이 브라우저에 보관됩니다. 브라우저 데이터 삭제 시 사라질 수 있으니 JSON 파일로도 백업해 주세요.</p>
+</div>
+<div class="card">
+<h2>04. 빠른 시작</h2>
+<p class="muted">작은 별 테스트 악보를 불러와 바로 연주할 수 있어요.</p>
+<button id="loadStar" class="primary">작은 별 악보 불러오기</button>
+</div>
+</div>
+</div>
+</section>
+<section id="player" class="tabpage">
+<div class="grid">
+<div class="card">
+<h2>악기 선택</h2>
+<div class="instrumentTabs"><button class="active" data-instrument="kalimba">칼림바</button><button data-instrument="piano">피아노</button><button data-instrument="recorder">리코더</button></div>
+<h3 id="instrumentTitle" style="margin-top:18px">칼림바 건반</h3>
+<div id="instrumentView" class="instrumentView"></div>
+<p class="muted" id="instrumentHint">실제 칼림바처럼 중앙이 길고 양쪽으로 짧아지는 건반 배열입니다. 건반을 눌러 연주해 보세요.</p>
+</div>
+<div class="card">
+<h2>악보 재생</h2>
+<div class="row" style="margin-bottom:12px"><label>속도 <input id="tempo" type="range" min="50" max="160" value="90"></label><strong id="tempoValue">90 BPM</strong></div>
+<div class="row"><button class="primary" id="playScore">▶ 재생</button><button id="stopScore">■ 정지</button></div>
+<p class="muted" id="playStatus" style="margin-top:12px">악보를 불러오거나 음표를 추가해 주세요.</p>
+<div class="card" style="margin-top:16px;background:var(--panel2)"><h3>현재 악보</h3><div id="sequence" class="muted">음표가 없습니다.</div></div>
+</div>
+</div>
+</section>
+<section id="library" class="tabpage"><div class="card"><h2>내 악보 보관함</h2><p class="muted">이 브라우저에 저장된 악보입니다.</p><div id="savedList" class="muted">저장된 악보가 없습니다.</div></div></section>
+</main>
+<footer>악기 모음집 · 개인 연습용 웹사이트</footer>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const pitches=['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5'];
+const names={C4:'도4',D4:'레4',E4:'미4',F4:'파4',G4:'솔4',A4:'라4',B4:'시4',C5:'도5',D5:'레5',E5:'미5'};
+const midi={C4:60,D4:62,E4:64,F4:65,G4:67,A4:69,B4:71,C5:72,D5:74,E5:76};
+let notes=[],selected=-1,saved=[],instrument='kalimba',audio=null,playToken=0;
+try{saved=JSON.parse(localStorage.getItem('instrumentCollectionScores')||'[]')}catch{}
+function tab(name){document.querySelectorAll('.tabpage').forEach(x=>x.classList.toggle('active',x.id===name));document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===name));if(name==='library')renderSaved()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+function renderScore(){
+ const svg=$('staff');svg.innerHTML='';
+ for(let i=0;i<5;i++){let l=document.createElementNS('http://www.w3.org/2000/svg','line');l.setAttribute('x1',20);l.setAttribute('x2',780);l.setAttribute('y1',55+i*15);l.setAttribute('y2',55+i*15);l.setAttribute('stroke','#666');l.setAttribute('stroke-width','1.3');svg.append(l)}
+ const clef=document.createElementNS('http://www.w3.org/2000/svg','text');clef.textContent='𝄞';clef.setAttribute('x',25);clef.setAttribute('y',113);clef.setAttribute('font-size','62');clef.setAttribute('fill','#302820');svg.append(clef);
+ notes.forEach((n,i)=>{let g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','noteGroup'+(i===selected?' selected':''));g.style.cursor='pointer';let x=105+i*46,y=145-(pitches.indexOf(n.pitch)*7.5);let e=document.createElementNS('http://www.w3.org/2000/svg','ellipse');e.setAttribute('cx',x);e.setAttribute('cy',y);e.setAttribute('rx',7);e.setAttribute('ry',5);e.setAttribute('fill',i===selected?'#bd7441':'#29231e');e.setAttribute('transform',`rotate(-18 ${x} ${y})`);g.append(e);if(n.duration!==2){let st=document.createElementNS('http://www.w3.org/2000/svg','line');st.setAttribute('x1',x+6);st.setAttribute('y1',y);st.setAttribute('x2',x+6);st.setAttribute('y2',y-35);st.setAttribute('stroke','#29231e');st.setAttribute('stroke-width',2);g.append(st)}g.onclick=()=>{selected=i;renderScore()};svg.append(g)});
+ $('noteChips').innerHTML='';notes.forEach((n,i)=>{let b=document.createElement('button');b.className='noteChip'+(i===selected?' active':'');b.textContent=(i+1)+'. '+names[n.pitch];b.onclick=()=>{selected=i;renderScore();};$('noteChips').append(b)});
+ $('sequence').textContent=notes.length?notes.map(n=>names[n.pitch]).join(' · '):'음표가 없습니다.';
+}
+function add(p=$('pitch').value,d=Number($('duration').value)){notes.push({pitch:p,duration:d});selected=notes.length-1;renderScore()}
+$('staff').addEventListener('click',e=>{if(e.target.closest('.noteGroup'))return;const rect=$('staff').getBoundingClientRect(),y=(e.clientY-rect.top)/rect.height*190;let idx=Math.max(0,Math.min(9,Math.round((145-y)/7.5)));add(pitches[idx])});
+$('addNote').onclick=()=>add();
+$('deleteNote').onclick=()=>{if(selected>=0){notes.splice(selected,1);selected=-1;renderScore()}};
+$('clearNotes').onclick=()=>{notes=[];selected=-1;renderScore()};
+const star=['C4','C4','G4','G4','A4','A4','G4','F4','F4','E4','E4','D4','D4','C4'];
+function loadStar(){notes=star.map(p=>({pitch:p,duration:1}));selected=-1;$('scoreTitle').value='작은 별';renderScore()}
+$('loadStar').onclick=()=>{loadStar();tab('editor')};
+function save(){const item={title:$('scoreTitle').value.trim()||'제목 없는 악보',notes:structuredClone(notes),updated:new Date().toISOString()};saved.push(item);localStorage.setItem('instrumentCollectionScores',JSON.stringify(saved));renderSaved();$('playStatus').textContent='악보를 저장했습니다.'}
+$('saveScore').onclick=save;
+function renderSaved(){const box=$('savedList');box.innerHTML='';if(!saved.length){box.textContent='저장된 악보가 없습니다.';return}saved.forEach((s,i)=>{const row=document.createElement('div');row.className='savedItem';const span=document.createElement('span');span.textContent=s.title+' · '+s.notes.length+'개 음표';const actions=document.createElement('div');const load=document.createElement('button');load.textContent='불러오기';load.onclick=()=>{notes=structuredClone(s.notes);$('scoreTitle').value=s.title;selected=-1;renderScore();tab('editor')};const del=document.createElement('button');del.textContent='삭제';del.onclick=()=>{saved.splice(i,1);localStorage.setItem('instrumentCollectionScores',JSON.stringify(saved));renderSaved()};actions.append(load,del);row.append(span,actions);box.append(row)})}
+function exportJSON(){const data={title:$('scoreTitle').value,notes};const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});download(blob,($('scoreTitle').value||'악보')+'.json')}
+function download(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('downloadJson').onclick=exportJSON;
+$('importJson').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.notes))throw 0;notes=d.notes.filter(n=>midi[n.pitch]);$('scoreTitle').value=d.title||'';selected=-1;renderScore()}catch{$('imageName').textContent='올바른 악보 JSON 파일이 아닙니다.'}};r.readAsText(f)};
+$('imageFile').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);$('preview').src=url;$('preview').hidden=false;$('imageName').textContent=f.name+' · '+Math.round(f.size/1024)+' KB'};
+function playTone(p,d){
+ audio=audio||new(window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();
+ const f=440*Math.pow(2,(midi[p]-69)/12),now=audio.currentTime,o=audio.createOscillator(),g=audio.createGain();o.connect(g);g.connect(audio.destination);
+ if(instrument==='kalimba'){o.type='sine';o.frequency.setValueAtTime(f,now);o.frequency.exponentialRampToValueAtTime(f*2,now+.025);g.gain.setValueAtTime(.001,now);g.gain.exponentialRampToValueAtTime(.24,now+.012);g.gain.exponentialRampToValueAtTime(.001,now+Math.max(.2,d*1.5));o.start(now);o.stop(now+Math.max(.2,d*1.5))}
+ else if(instrument==='piano'){o.type='triangle';g.gain.setValueAtTime(.001,now);g.gain.linearRampToValueAtTime(.2,now+.01);g.gain.exponentialRampToValueAtTime(.001,now+Math.max(.2,d));o.start(now);o.stop(now+Math.max(.2,d))}
+ else{o.type='sine';g.gain.setValueAtTime(.001,now);g.gain.linearRampToValueAtTime(.13,now+.04);g.gain.setValueAtTime(.13,now+Math.max(.06,d-.05));g.gain.linearRampToValueAtTime(.001,now+d);o.start(now);o.stop(now+d)}
+}
+function renderInstrument(){
+ const view=$('instrumentView');view.innerHTML='';
+ if(instrument==='kalimba'){
+ $('instrumentTitle').textContent='칼림바 금속 건반';
+ $('instrumentHint').textContent='중앙이 길고 양쪽으로 짧아지는 칼림바 배열입니다. 각 건반을 눌러 소리를 들어보세요.';
+ ['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5'].forEach((p,i)=>{const b=document.createElement('button');b.className='tine';b.style.height=(110-Math.abs(4.5-i)*8)+'px';b.textContent=names[p];b.onclick=()=>playTone(p,.5);view.append(b)})
+ }else if(instrument==='piano'){
+ $('instrumentTitle').textContent='피아노 건반';$('instrumentHint').textContent='흰 건반과 검은 건반이 배열된 피아노 키보드입니다.';
+ const wrap=document.createElement('div');wrap.className='piano';['C4','D4','E4','F4','G4','A4','B4','C5','D5','E5'].forEach((p,i)=>{const b=document.createElement('button');b.className='whitekey';b.textContent=names[p];b.onclick=()=>playTone(p,.6);wrap.append(b);if([0,1,3,4,5,7,8].includes(i)){const k=document.createElement('button');k.className='blackkey';k.textContent='♯';k.onclick=()=>playTone(p,.5);wrap.append(k)}});view.append(wrap)
+ }else{
+ $('instrumentTitle').textContent='리코더 운지';$('instrumentHint').textContent='구멍을 눌러 운지 모양을 확인할 수 있습니다. 음정은 선택한 음표 버튼으로 연주해 주세요.';
+ const body=document.createElement('div');body.className='recorderBody';for(let i=0;i<7;i++){const h=document.createElement('button');h.className='hole';h.title='운지 구멍 '+(i+1);h.onclick=()=>h.classList.toggle('open');body.append(h)}view.append(body)
+ }
+}
+document.querySelectorAll('[data-instrument]').forEach(b=>b.onclick=()=>{instrument=b.dataset.instrument;document.querySelectorAll('[data-instrument]').forEach(x=>x.classList.toggle('active',x===b));renderInstrument()});
+$('tempo').oninput=e=>$('tempoValue').textContent=e.target.value+' BPM';
+$('playScore').onclick=async()=>{if(!notes.length){$('playStatus').textContent='먼저 악보를 불러오거나 음표를 추가해 주세요.';return}const token=++playToken;const bpm=Number($('tempo').value);$('playStatus').textContent='연주 중…';for(const n of notes){if(token!==playToken)break;playTone(n.pitch,60/bpm*n.duration);await new Promise(r=>setTimeout(r,60000/bpm*n.duration))}if(token===playToken)$('playStatus').textContent='연주가 끝났습니다.'};
+$('stopScore').onclick=()=>{playToken++;$('playStatus').textContent='재생을 정지했습니다.'};
+loadStar();renderScore();renderInstrument();renderSaved();
+})();
+</script>
+</body></html>
